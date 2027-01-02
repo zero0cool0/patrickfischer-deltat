@@ -2,8 +2,11 @@
 
 namespace PatrickFischer\DeltaT;
 
-enum DeltaTLookupSource:string
+enum DeltaTLookupSource
 {
-    case USNO = 'usno';
-    case Polynominal = 'polynominal';
+    case IERSBulltainA;
+    case USNOHistoric;
+    case USNOPredicted;
+    case USNOMeasured;
+    case Polynominal;
 }

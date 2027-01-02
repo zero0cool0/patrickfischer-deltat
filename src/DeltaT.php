@@ -23,17 +23,20 @@ class DeltaT
             $mjd = $date;
         }
 
-        $delta_t = DeltaTUSNO::lookup($mjd);
+        $classes = [DeltaTUSNOMeasured::class, DeltaTIERSBulltainA::class, DeltaTUSNOPredicted::class, DeltaTUSNOHistoric::class];
 
-        if ($delta_t !== null) {
-            return new DeltaTLookupResult($delta_t, DeltaTLookupSource::USNO);
+        /** @var class-string<\PatrickFischer\DeltaT\Contracts\DeltaTProvider> $class */
+        foreach($classes as $class) {
+            if ($mjd >= $class::getLowerInclusiveBound() && $mjd < $class::getUpperBound()) {
+                return new DeltaTLookupResult($class::lookup($mjd), $class::getSource());
+            }
         }
 
+        // The Ultimate Fallback
         if (!is_a($date, Carbon::class)) {
             $date = Time::carbonFromMjd($mjd, "UTC");
         }
 
-        // Fallback
         $delta_t = DeltaTPolynominal::forYearAndMonth($date->year, $date->month);
         return new DeltaTLookupResult($delta_t, DeltaTLookupSource::Polynominal);
     }
