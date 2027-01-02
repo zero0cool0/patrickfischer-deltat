@@ -18,7 +18,7 @@ class DeltaT
     public static function lookup(float|Carbon|CarbonImmutable $date): DeltaTLookupResult
     {
         $mjd = null;
-        if (is_a($date, Carbon::class)) {
+        if (is_a($date, Carbon::class) || is_a($date, CarbonImmutable::class)) {
             $mjd = Time::mjdFromCarbon($date);
         } else {
             $mjd = $date;
