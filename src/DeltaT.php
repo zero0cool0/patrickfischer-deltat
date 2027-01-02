@@ -3,6 +3,7 @@
 namespace PatrickFischer\DeltaT;
 
 use Carbon\Carbon;
+use Carbon\CarbonImmutable;
 
 class DeltaT
 {
@@ -11,10 +12,10 @@ class DeltaT
      * USNO data sources (measured, predicted and historical, in that order) take precedence,
      * followed by a simple polynominal expression that covers all dates outside the USNO
      * 
-     * @param float|Carbon $date expressed as modified julian date or Carbon object
+     * @param float|Carbon|CarbonImmutable $date expressed as modified julian date or Carbon object
      * @return DeltaTLookupResult Result including delta T in seconds and the calculation/lookup source
      */
-    public static function lookup(float|Carbon $date): DeltaTLookupResult
+    public static function lookup(float|Carbon|CarbonImmutable $date): DeltaTLookupResult
     {
         $mjd = null;
         if (is_a($date, Carbon::class)) {
