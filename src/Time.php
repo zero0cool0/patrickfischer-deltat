@@ -3,10 +3,11 @@
 namespace PatrickFischer\DeltaT;
 
 use Carbon\Carbon;
+use Carbon\CarbonImmutable;
 
 class Time
 {
-    public static function mjdFromCarbon(Carbon $c)
+    public static function mjdFromCarbon(Carbon|CarbonImmutable $c)
     {
         $offset = $c->timezone->getOffset($c);
         return Time::mjd($c->year, $c->month, $c->day, $c->hour, $c->minute, $c->second)
@@ -18,9 +19,9 @@ class Time
      * 
      * @param float $Mjd Modified Julian Date
      * @param string $tz Timezone to receive Carbon result
-     * @return Carbon datetime 
+     * @return CarbonImmutable datetime 
      */
-    public static function carbonFromMjd(float $Mjd, string $tz): Carbon
+    public static function carbonFromMjd(float $Mjd, string $tz): CarbonImmutable
     {
         $a = intval($Mjd + 2400001.0);
 
@@ -49,7 +50,7 @@ class Time
         $x = 60 * ($x - $Minute);
         $Second = $x;
 
-        $c = Carbon::create($Year, $Month, $Day, $Hour, $Minute, (int)$Second, "UTC");
+        $c = CarbonImmutable::create($Year, $Month, $Day, $Hour, $Minute, (int)$Second, "UTC");
         $c->tz($tz);
 
         return $c;
