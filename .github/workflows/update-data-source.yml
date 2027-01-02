@@ -2,7 +2,7 @@ name: Update data source & release
 
 on:
   schedule:
-    - cron: '40 8 1 * *'
+    - cron: '40 9 * * *'
   workflow_dispatch:
 
 jobs:
